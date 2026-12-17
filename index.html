@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weather Effect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><b>The Weather Effect</b><a href="#analysis">Analysis</a><a href="#ranking">Sensitivity</a><a href="#upload">Your data</a><a href="#cities">Cities</a><a href="#research">Research</a><a href="#method">Method</a></div></nav>
+
+<header class="band hero" id="analysis"><div class="wrap">
+<h1>How weather moves what India searches for</h1>
+<p>Pick a city, a search term and a weather variable. The tool lines up weekly Google search interest with temperature or rainfall and measures how strongly they move together.</p>
+<div class="tool">
+<div class="controls">
+<label for="city">City<select id="city"></select></label>
+<label for="term">Search term<select id="term"></select></label>
+<label for="wvar">Weather variable<select id="wvar"><option value="temp">Temperature (weekly avg max, °C)</option><option value="rain">Rainfall (weekly total, mm)</option></select></label>
+</div>
+<p class="notice" id="notice"></p>
+<div class="toolgrid">
+<div class="fig" id="tsfig"><svg id="ts" role="img" aria-label="Weekly search interest above weekly weather for the selected city"></svg><div class="tip" id="tip"></div></div>
+<div class="figs">
+<div class="stat"><div class="k">Pearson correlation (r)</div><div class="v" id="vr">–</div><div class="s" id="sr"></div></div>
+<div class="stat"><div class="k">Spearman correlation (ρ)</div><div class="v" id="vs">–</div><div class="s">Rank-based check, robust to curves</div></div>
+<div class="stat"><div class="k">Strongest lag</div><div class="v" id="vl">–</div><div class="s" id="sl"></div></div>
+<div class="stat"><div class="k">Weather Sensitivity Index</div><div class="v" id="vi">–</div><div class="s" id="si"></div></div>
+</div>
+</div>
+<details><summary>View this data as a table</summary><div class="scroll" style="max-height:340px;overflow-y:auto"><table id="dtable"></table></div></details>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>Three ways to read the link</h2>
+<p>The same city, term and weather variable as above, seen as a scatter, as a time delay and by season.</p>
+<div class="grid3">
+<div class="panel"><h3>Scatter with trend line</h3><div class="fig"><svg id="sc" role="img" aria-label="Scatter of weather against search interest"></svg></div><p class="small" id="scnote"></p></div>
+<div class="panel"><h3>When does demand react?</h3><p class="small">Correlation when weather is shifted earlier by 0 to 4 weeks. Bars right of centre are positive, left are negative.</p><div id="lags"></div><p class="small" id="lagnote" style="margin-top:10px"></p></div>
+<div class="panel"><h3>Search interest by season</h3><div class="fig"><svg id="bx" role="img" aria-label="Box plots of search interest for each IMD season"></svg></div><p class="small" id="bxnote"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="ranking" style="background:var(--soft)"><div class="wrap two">
+<div>
+<h2>Weather Sensitivity Index</h2>
+<p class="small">For each search term: the strongest correlation with temperature or rainfall at any lag of 0 to 4 weeks, as a number from 0 to 100.</p>
+<div id="rank"></div>
+</div>
+<div>
+<h3>Same index across cities</h3>
+<p class="small">Darker cells respond more strongly to weather.</p>
+<div class="scroll"><table class="heat" id="heat"></table></div>
+</div>
+</div></section>
+
+<section class="band" id="upload"><div class="wrap">
+<h2>Analyse your own data</h2>
+<p>Download the files, load them here, and every chart on this page recalculates with real data. Nothing leaves your browser.</p>
+<div class="two">
+<div>
+<div class="up">
+<label for="fTrends">Google Trends CSV files (one or more)<input type="file" id="fTrends" accept=".csv,text/csv" multiple></label>
+<label for="fMeteo">Open-Meteo daily CSV<input type="file" id="fMeteo" accept=".csv,text/csv"></label>
+<label for="cityName">Name for this location<input type="text" id="cityName" placeholder="e.g. Delhi"></label>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button id="go">Analyse my data</button><button class="ghost" id="reset">Back to example data</button></div>
+<p class="msg" id="msg"></p>
+</div>
+<div>
+<h3>How to get the files</h3>
+<ul class="clean">
+<li><b>Google Trends:</b> trends.google.com, set the region to the city's state and the time to Past 5 years, add up to 5 terms, then use the download icon on "Interest over time".</li>
+<li><b>Open-Meteo:</b> open-meteo.com, Historical Weather API, enter the city and the same dates, tick daily Maximum Temperature and Precipitation Sum, then Download CSV.</li>
+<li>Daily weather is grouped into the same weeks as the Trends file: average temperature and total rainfall.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="cities" style="background:var(--soft)"><div class="wrap">
+<h2>Seven cities, four climates</h2>
+<p>Expanded from two cities to seven after review. Each city is the main metro of its state, so state-level Google Trends data stands in for the city.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>City</th><th>Search data region</th><th>Climate</th><th>Season to watch</th></tr></thead><tbody id="citytable"></tbody></table></div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<h2>What earlier research found, and what this adds</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Study</th><th>Method</th><th>Finding or strength</th><th>Gap</th></tr></thead><tbody id="papers"></tbody></table></div>
+<div class="two" style="margin-top:28px">
+<div><h3>Research gaps</h3><ul class="clean">
+<li>Most weather and consumer studies come from Western countries or China.</li>
+<li>Indian search studies look at one theme: heat or economic growth.</li>
+<li>Work covers one product, one season or one weather variable at a time.</li>
+<li>No study compares demand across India's climate zones.</li></ul></div>
+<div><h3>What is new here</h3><ul class="clean">
+<li>About 15 search terms across food, health, clothing and appliances.</li>
+<li>All four IMD seasons, with temperature and rainfall together.</li>
+<li>Seven cities compared, not national averages.</li>
+<li>A Weather Sensitivity Index that ranks what reacts most.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="method" style="background:var(--soft)"><div class="wrap">
+<h2>Method</h2>
+<div class="steps">
+<div class="step"><b>Collect</b><div>Weekly search interest (0 to 100, relative) from Google Trends for each state, and daily maximum temperature and rainfall from Open-Meteo, over five years.</div></div>
+<div class="step"><b>Merge</b><div>Daily weather is grouped into each Trends week: average temperature, total rainfall. Weeks are labelled with IMD seasons: winter (Jan–Feb), summer (Mar–May), monsoon (Jun–Sep), post-monsoon (Oct–Dec).</div></div>
+<div class="step"><b>Correlate</b><div>Pearson <code>r = cov(x, y) / (σx σy)</code> measures straight-line association; Spearman ρ repeats it on ranks to catch curved relationships.</div></div>
+<div class="step"><b>Lag</b><div>Weather is shifted 0 to 4 weeks earlier and the correlation recomputed, to see whether demand reacts at once or later.</div></div>
+<div class="step"><b>Compare seasons</b><div>Box plots by season, with one-way ANOVA: F tests whether season means differ, η² gives the share of variation explained by season.</div></div>
+<div class="step"><b>Rank</b><div>Weather Sensitivity Index <code>= 100 × max |r|</code> over temperature and rainfall at lags 0 to 4. Control terms such as Netflix should score low.</div></div>
+</div>
+<p class="small" style="margin-top:16px">Limits: Google Trends is relative interest, not sales; correlation does not prove cause; festivals overlap some seasons; Open-Meteo values are reanalysis estimates.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<div><h3>The Weather Effect</h3><p>DSV project · Dayananda Sagar University, Bengaluru</p></div>
+<div><p>Nandini Jadhav · ENG24CT0043 · B.Tech CST</p><p>Data: Google Trends, Open-Meteo Historical Weather API</p></div>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
